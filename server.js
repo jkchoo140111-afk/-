@@ -51,7 +51,7 @@ wss.on('connection',ws=>{
       const out=buf.toString();
       for(const c of [r.guest,...r.watchers])if(c&&c.readyState===WebSocket.OPEN&&c.bufferedAmount<200000)c.send(out);
       if(Array.isArray(d.score)&&String(d.score)!==String(r.score)){r.score=d.score.slice(0,2).map(Number);broadcast()}
-    }else if(r.guest===ws&&['move','skill','again'].includes(d.t))send(r.host,d);
+    }else if(r.guest===ws&&['move','skill','again','quiz'].includes(d.t))send(r.host,d);
   });
   ws.on('close',()=>leave(ws));
 });
